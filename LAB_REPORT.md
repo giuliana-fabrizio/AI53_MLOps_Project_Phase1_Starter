@@ -182,3 +182,17 @@ All other hyperparameters were kept unchanged from Run A.
 
 Compared with Run A, Run C achieved a lower final validation macro-F1.
 The higher dropout rate did not improve the final performance in this four-epoch training schedule.
+
+
+## Milestone 8 — Final test evaluation
+
+The selected model was Run A (`801a0696058c450fbce085d152ef78c3`), chosen based on its validation macro-F1 score.
+
+The model was evaluated on the held-out test set containing 128 images.
+
+- **Test accuracy:** 64.84%
+- **Test macro-F1:** 0.6445
+- **Selected MLflow Run ID:** `801a0696058c450fbce085d152ef78c3`
+
+The test set was kept separate from training and model selection.
+The final evaluation was successfully reproduced through the DVC pipeline.

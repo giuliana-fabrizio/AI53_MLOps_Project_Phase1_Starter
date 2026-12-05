@@ -10,8 +10,8 @@ stages:
       nfiles: 1296
     - path: params.yaml
       hash: md5
-      md5: e12580a9912e2c0062ce0d19cb7c1469
-      size: 411
+      md5: 79abc72ddbacaf5527120ce9ac3ea7c1
+      size: 443
     - path: pyproject.toml
       hash: md5
       md5: e648e5a0e6d5deb56529b84d5a92f886
@@ -109,3 +109,48 @@ stages:
       hash: md5
       md5: 644b93dd85657191ea06d0b79985c454
       size: 92643
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 172e714cbd57d97b45f44b90a33edd6c.dir
+      size: 6735923
+      nfiles: 1298
+    - path: params.yaml
+      hash: md5
+      md5: 79abc72ddbacaf5527120ce9ac3ea7c1
+      size: 443
+    - path: pyproject.toml
+      hash: md5
+      md5: e648e5a0e6d5deb56529b84d5a92f886
+      size: 827
+    - path: src/evaluate.py
+      hash: md5
+      md5: a62299e5e82bff9db3215d1e83aab62b
+      size: 6226
+    - path: src/model.py
+      hash: md5
+      md5: a57ec51135658d3a5c323f74393a44b4
+      size: 1081
+    - path: uv.lock
+      hash: md5
+      md5: afd72528b6d3d31bcbf88c92b0545f40
+      size: 373304
+    params:
+      params.yaml:
+        evaluation:
+          batch_size: 64
+        selection.run_id: 801a0696058c450fbce085d152ef78c3
+        tracking:
+          uri: http://127.0.0.1:5000
+          experiment: bean-image-classification
+    outs:
+    - path: reports/test_confusion_matrix.png
+      hash: md5
+      md5: 4af470b442e8cda20191fd51f4dcc23d
+      size: 86336
+    - path: reports/test_metrics.json
+      hash: md5
+      md5: 08fecf6b2f1fdbe3096138baf17d5d12
+      size: 229
