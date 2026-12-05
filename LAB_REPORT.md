@@ -21,3 +21,11 @@ A working `model.pt` is not sufficient evidence that an experiment is reproducib
 - `pyproject.toml` declares the project metadata, Python compatibility and dependency requirements.
 - `uv.lock` records the resolved dependency versions to make installations consistent.
 - `.venv/` is the local virtual environment containing the project's installed Python packages. It should not be committed to Git.
+
+
+## Milestone 1 — Reproducibility
+
+**Checkpoint:** Does `random_state=42` guarantee bit-for-bit identical results on every CPU/GPU and software stack?
+
+No. A fixed random seed improves reproducibility, but results may still differ across hardware, software versions, CUDA implementations and nondeterministic operations.
+
