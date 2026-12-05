@@ -1,0 +1,69 @@
+
+stages:
+  validate:
+    cmd: uv run --locked python -m src.validate_data
+    deps:
+      - src/validate_data.py
+      - data/raw
+    outs:
+      - reports/data_quality.json:
+          cache: false
+
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+      - src/prepare.py
+      - data/raw
+      - params.yaml
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - data/processed
+      - reports/data_summary.json:
+          cache: false
+
+  train:
+    cmd: uv run --locked python -m src.train
+    deps:
+      - src/train.py
+      - src/data.py
+      - src/model.py
+      - src/reproducibility.py
+      - src/provenance.py
+      - data/processed
+      - params.yaml
+      - pyproject.toml
+      - uv.lock
+    params:
+      - data.image_size
+      - train
+      - augmentation
+      - compute
+      - tracking
+    outs:
+      - models
+      - reports/training_curves.png:
+          cache: false
+      - reports/train_summary.json:
+          cache: false
+      - reports/run_manifest.json:
+          cache: false
+
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/model.py
+      - data/processed
+      - params.yaml
+      - pyproject.toml
+      - uv.lock
+    params:
+      - selection.run_id
+      - evaluation
+      - tracking
+    outs:
+      - reports/test_metrics.json:
+          cache: false
+      - reports/test_confusion_matrix.png:
+          cache: false
