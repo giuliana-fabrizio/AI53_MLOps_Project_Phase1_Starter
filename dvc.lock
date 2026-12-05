@@ -10,8 +10,8 @@ stages:
       nfiles: 1296
     - path: params.yaml
       hash: md5
-      md5: 80d73e64e4ef78307b3849a6aba04fb2
-      size: 413
+      md5: e12580a9912e2c0062ce0d19cb7c1469
+      size: 411
     - path: pyproject.toml
       hash: md5
       md5: e648e5a0e6d5deb56529b84d5a92f886
@@ -44,8 +44,8 @@ stages:
       nfiles: 1298
     - path: params.yaml
       hash: md5
-      md5: 80d73e64e4ef78307b3849a6aba04fb2
-      size: 413
+      md5: e12580a9912e2c0062ce0d19cb7c1469
+      size: 411
     - path: pyproject.toml
       hash: md5
       md5: e648e5a0e6d5deb56529b84d5a92f886
@@ -89,23 +89,23 @@ stages:
         train:
           batch_size: 32
           epochs: 4
-          learning_rate: 0.0003
-          dropout: 0.3
+          learning_rate: 0.001
+          dropout: 0.5
           random_state: 42
     outs:
     - path: models/model.pt
       hash: md5
-      md5: 8a384bc9b7c2b27602c470b81a41e9d6
+      md5: 36701743e2d085c93f8a9ac4fdc34844
       size: 98673
     - path: reports/run_manifest.json
       hash: md5
-      md5: 43672857d25db6d7558d7b87e203d88c
-      size: 991
+      md5: 6101328dd2d396a3e577ad9b1026391d
+      size: 990
     - path: reports/train_summary.json
       hash: md5
-      md5: 3ba6f014f692251e181003425395dee6
+      md5: 8f30eb1bb64e270d38bac25b5a84c986
       size: 255
     - path: reports/training_curves.png
       hash: md5
-      md5: fa904671558ba9df1ba20581dfdb77e2
-      size: 104991
+      md5: 644b93dd85657191ea06d0b79985c454
+      size: 92643

@@ -168,3 +168,17 @@ All other hyperparameters were kept unchanged from Run A.
 
 Compared with Run A, Run B achieved lower validation accuracy and macro-F1 after four epochs.
 The lower learning rate resulted in slower convergence during this short training schedule.
+
+## Milestone 7 — Controlled experiment: Run C
+
+Run C was trained with a dropout rate of 0.5 instead of 0.3.
+All other hyperparameters were kept unchanged from Run A.
+
+- **MLflow Run ID:** `860e076fa0ba46c7bfc97155f6443995`
+- **Final validation accuracy:** 61.65%
+- **Final validation macro-F1:** 0.6068
+- **Final validation loss:** 0.8395
+- **Best validation macro-F1:** 0.6511 (epoch 3)
+
+Compared with Run A, Run C achieved a lower final validation macro-F1.
+The higher dropout rate did not improve the final performance in this four-epoch training schedule.

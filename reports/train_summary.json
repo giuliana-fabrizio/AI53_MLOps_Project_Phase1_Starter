@@ -1,9 +1,9 @@
 {
   "device": "cpu",
   "epochs": 4,
-  "final_train_loss": 0.9198367475771582,
+  "final_train_loss": 0.8825293938472608,
   "final_val_accuracy": 0.6165413533834586,
-  "final_val_loss": 0.8927284232655862,
-  "final_val_macro_f1": 0.6091174152876281,
-  "training_seconds": 9.562123799929395
+  "final_val_loss": 0.8395379055711559,
+  "final_val_macro_f1": 0.6068027210884354,
+  "training_seconds": 9.313891900004819
 }
