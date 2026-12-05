@@ -37,3 +37,15 @@ No. A fixed random seed improves reproducibility, but results may still differ a
 - **Does git push transfer raw images?** No. `git push` transfers Git-tracked files, including `data/raw.dvc`, but not the actual images stored by DVC. These require `dvc push`.
 
 
+## Engineering checkpoint 4 — Experiment tracking with MLflow
+
+MLflow records the information needed to compare and reproduce training runs:
+
+- **Parameters:** image size, batch size, epochs, learning rate, dropout, random seed and augmentation settings.
+- **Dataset input:** the training manifest is logged as a tracked MLflow dataset.
+- **Metrics:** training loss, validation loss, validation accuracy and validation macro-F1 are recorded at each epoch.
+- **Artifacts:** training curves, training summary and run manifest are stored with the run.
+- **Model:** the trained PyTorch model is logged with an input signature, example inputs and class metadata.
+- **Provenance:** the run manifest records the Git revision, dataset identity, environment, configuration and MLflow Run ID.
+
+The provenance tests and full test suite pass (19 tests).
