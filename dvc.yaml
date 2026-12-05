@@ -41,7 +41,7 @@ stages:
       - compute
       - tracking
     outs:
-      - models
+      - models/model.pt
       - reports/training_curves.png:
           cache: false
       - reports/train_summary.json:
