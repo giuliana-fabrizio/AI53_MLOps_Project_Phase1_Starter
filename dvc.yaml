@@ -14,9 +14,10 @@ stages:
     deps:
       - src/prepare.py
       - data/raw
-      - params.yaml
       - pyproject.toml
       - uv.lock
+    params:
+      - data.image_size
     outs:
       - data/processed
       - reports/data_summary.json:
@@ -31,7 +32,6 @@ stages:
       - src/reproducibility.py
       - src/provenance.py
       - data/processed
-      - params.yaml
       - pyproject.toml
       - uv.lock
     params:
@@ -55,11 +55,12 @@ stages:
       - src/evaluate.py
       - src/model.py
       - data/processed
-      - params.yaml
       - pyproject.toml
       - uv.lock
     params:
       - selection.run_id
+      - data.image_size
+      - compute
       - evaluation
       - tracking
     outs:
