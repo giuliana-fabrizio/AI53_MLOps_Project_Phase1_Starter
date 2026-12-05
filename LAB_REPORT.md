@@ -1,6 +1,6 @@
 ﻿# AI53 MLOps Project - Phase 1 Lab Report
 
-## Milestone 0 - Starter audit
+## Milestone 0 — Starter audit
 
 | File / setting | Problem identified | Suggested fix |
 |---|---|---|
@@ -12,40 +12,145 @@
 | `params.yaml` | `selection.run_id` is empty, so no trained MLflow Run has been selected for final evaluation. | Select a Run using validation metrics in Milestone 8 and record its ID. |
 | `src/data.py` / `src/reproducibility.py` | DataLoader reproducibility depends on `make_generator` and `seed_worker`, which are currently incomplete. | Complete the reproducibility helpers and test deterministic data loading. |
 
-## Engineering checkpoint 1
+## Engineering checkpoint 1 — Reproducibility
 
 A working `model.pt` is not sufficient evidence that an experiment is reproducible. The file contains model weights, but does not necessarily identify the exact training data, source code revision, software environment, random seeds, hyperparameters or training procedure. These details must be recorded so that the experiment can be traced and repeated.
 
-## Milestone 1 - Environment files
+## Milestone 1 — Environment and reproducibility
 
 - `pyproject.toml` declares the project metadata, Python compatibility and dependency requirements.
 - `uv.lock` records the resolved dependency versions to make installations consistent.
 - `.venv/` is the local virtual environment containing the project's installed Python packages. It should not be committed to Git.
+- `src/reproducibility.py` was completed to seed Python, NumPy and PyTorch random generators.
+- CUDA generators are seeded when CUDA is available.
+- Deterministic cuDNN settings were configured.
+- `seed_worker()` and `make_generator()` were implemented for reproducible DataLoader behaviour.
 
-
-## Milestone 1 — Reproducibility
+**Validation:** The reproducibility tests passed (3 tests).
 
 **Checkpoint:** Does `random_state=42` guarantee bit-for-bit identical results on every CPU/GPU and software stack?
 
 No. A fixed random seed improves reproducibility, but results may still differ across hardware, software versions, CUDA implementations and nondeterministic operations.
 
+## Milestone 2 — Dataset acquisition and versioning
 
-## Engineering checkpoint 3 — Git and DVC
+The dataset was downloaded and verified using the provided download script.
 
-- **Git remote:** stores the source code, configuration files and commit history.
-- **DVC remote:** stores the actual versioned dataset files and other DVC-managed artifacts.
-- **Does git push transfer raw images?** No. `git push` transfers Git-tracked files, including `data/raw.dvc`, but not the actual images stored by DVC. These require `dvc push`.
+- SHA-256 checksums were successfully verified for the train, validation and test archives.
+- The dataset contains three classes: `angular_leaf_spot`, `bean_rust` and `healthy`.
 
+| Split | Images |
+|---|---:|
+| Train | 1,034 |
+| Validation | 133 |
+| Test | 128 |
+| **Total** | **1,295** |
 
-## Engineering checkpoint 4 — Experiment tracking with MLflow
+The raw dataset was added to DVC using `dvc add data/raw`.
 
-MLflow records the information needed to compare and reproduce training runs:
+A local DVC remote was configured to store the actual dataset files separately from Git.
+
+**Checkpoint:** Git stores source code, configuration files and commit history. DVC stores the actual versioned dataset files and other DVC-managed artifacts.
+
+Does `git push` transfer raw images? No. `git push` transfers Git-tracked files, including `data/raw.dvc`, but not the actual images stored by DVC. These require `dvc push`.
+
+## Milestone 3 — Data validation
+
+`src/validate_data.py` was implemented to validate the dataset before preparation.
+
+The validation checks include:
+
+- Expected train, validation and test splits.
+- Expected class names.
+- Expected number of images in each split.
+- Supported image extensions.
+- Successful image decoding to detect corrupted files.
+
+The validation report is generated at `reports/data_quality.json`.
+
+**Results:**
+- Train: 1,034 images validated.
+- Validation: 133 images validated.
+- Test: 128 images validated.
+- Total: 1,295 images validated.
+
+**Validation:** The data validation tests passed (7 tests), and `python -m src.validate_data` returned PASS.
+
+## Milestone 4 — DVC pipeline
+
+A four-stage DVC pipeline was defined in `dvc.yaml`.
+
+| Stage | Purpose | Main outputs |
+|---|---|---|
+| `validate` | Validate the raw dataset | `reports/data_quality.json` |
+| `prepare` | Prepare and resize the dataset | `data/processed`, `reports/data_summary.json` |
+| `train` | Train the CNN and record the experiment | `models/model.pt`, training reports and manifest |
+| `evaluate` | Evaluate the selected model on the test set | Test metrics and confusion matrix |
+
+The pipeline declares the dependencies, parameters and outputs required by each stage.
+
+The model output is managed by DVC rather than Git.
+
+The pipeline graph was checked using `dvc dag`, and DVC successfully executed the preparation and training stages during the baseline experiment.
+
+## Milestone 5 — Provenance and MLflow experiment tracking
+
+### Provenance
+
+`src/provenance.py` was completed to generate a run manifest containing:
+
+- Git commit information and working-tree status.
+- Training dataset identity.
+- MLflow Run ID and execution device.
+- Random state.
+- Python, PyTorch, torchvision, DVC and MLflow versions.
+- Runtime and platform information.
+- Training configuration and augmentation settings.
+
+The manifest is saved as `reports/run_manifest.json`.
+
+**Validation:** The provenance tests passed.
+
+### MLflow tracking
+
+`src/train.py` was completed to log the training process to MLflow.
+
+Each run records:
 
 - **Parameters:** image size, batch size, epochs, learning rate, dropout, random seed and augmentation settings.
 - **Dataset input:** the training manifest is logged as a tracked MLflow dataset.
 - **Metrics:** training loss, validation loss, validation accuracy and validation macro-F1 are recorded at each epoch.
-- **Artifacts:** training curves, training summary and run manifest are stored with the run.
+- **Duration:** total training time is logged.
+- **Artifacts:** training curves, training summary and run manifest.
 - **Model:** the trained PyTorch model is logged with an input signature, example inputs and class metadata.
-- **Provenance:** the run manifest records the Git revision, dataset identity, environment, configuration and MLflow Run ID.
 
-The provenance tests and full test suite pass (19 tests).
+The MLflow experiment is named `bean-image-classification`.
+
+**Validation:** The full test suite passed: 19 tests.
+
+## Milestone 6 — Baseline experiment (Run A)
+
+The first baseline training run was executed using:
+
+`uv run --locked dvc repro train`
+
+DVC successfully executed the required stages, and the training run was recorded in MLflow.
+
+| Parameter / metric | Result |
+|---|---|
+| MLflow Run ID | `801a0696058c450fbce085d152ef78c3` |
+| Device | CPU |
+| Epochs | 4 |
+| Learning rate | 0.001 |
+| Dropout | 0.3 |
+| Final training loss | 0.8664 |
+| Final validation loss | 0.8314 |
+| Final validation accuracy | 65.41% |
+| Final validation macro-F1 | 0.6416 |
+| Training duration | 8.22 seconds |
+
+The best validation macro-F1 was **0.6515 at epoch 3**.
+
+Macro-F1 is the primary model-selection metric because it gives equal importance to each of the three classes.
+
+This baseline will be used to compare subsequent controlled experiments. The test set will remain reserved for the final evaluation after model selection.
