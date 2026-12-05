@@ -154,3 +154,17 @@ The best validation macro-F1 was **0.6515 at epoch 3**.
 Macro-F1 is the primary model-selection metric because it gives equal importance to each of the three classes.
 
 This baseline will be used to compare subsequent controlled experiments. The test set will remain reserved for the final evaluation after model selection.
+
+
+## Milestone 7 — Controlled experiment: Run B
+
+Run B was trained with a learning rate of 0.0003 instead of 0.001.
+All other hyperparameters were kept unchanged from Run A.
+
+- **MLflow Run ID:** `23b0e9a0e96c445ca603836adde5dbb1`
+- **Final validation accuracy:** 61.65%
+- **Final validation macro-F1:** 0.6091
+- **Final validation loss:** 0.8927
+
+Compared with Run A, Run B achieved lower validation accuracy and macro-F1 after four epochs.
+The lower learning rate resulted in slower convergence during this short training schedule.

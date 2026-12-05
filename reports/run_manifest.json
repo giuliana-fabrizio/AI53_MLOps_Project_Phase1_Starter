@@ -6,7 +6,7 @@
     "epochs": 4,
     "horizontal_flip": 0.5,
     "image_size": 96,
-    "learning_rate": 0.001,
+    "learning_rate": 0.0003,
     "random_state": 42,
     "rotation_degrees": 10
   },
@@ -31,11 +31,11 @@
   },
   "execution": {
     "device": "cpu",
-    "mlflow_run_id": "801a0696058c450fbce085d152ef78c3",
+    "mlflow_run_id": "23b0e9a0e96c445ca603836adde5dbb1",
     "random_state": 42
   },
   "git": {
-    "commit_sha": "301954f39310d2190b3e697d68329cbe24ef476d",
+    "commit_sha": "e1cb2f6975c09bd56ef7d73cd96c96fe71581207",
     "dirty": true
   }
 }
