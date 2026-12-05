@@ -29,3 +29,11 @@ A working `model.pt` is not sufficient evidence that an experiment is reproducib
 
 No. A fixed random seed improves reproducibility, but results may still differ across hardware, software versions, CUDA implementations and nondeterministic operations.
 
+
+## Engineering checkpoint 3 — Git and DVC
+
+- **Git remote:** stores the source code, configuration files and commit history.
+- **DVC remote:** stores the actual versioned dataset files and other DVC-managed artifacts.
+- **Does git push transfer raw images?** No. `git push` transfers Git-tracked files, including `data/raw.dvc`, but not the actual images stored by DVC. These require `dvc push`.
+
+
